@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup v2 – Blog as a news page</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A3B60; --teal: #00D3B1; --teal-ink: #00a88d; --bg: #FAFAFA; --paper: #FFFFFF;
+    --grey: #808080; --ink2: #4a5d6e; --divider: #e4e5eb; --chip: #e2f2f1;
+    --hard: linear-gradient(90deg, #00baaf, #0186b2, #0261b3, #002cb6);
+    --soft: linear-gradient(90deg, #e3f5f2, #e3edf0, #e6e4ed, #e4e5ec);
+    --sans: 'Instrument Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+    --px: 32px; --card: 20px; --tile: 12px; --pill: 60px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--navy); background: #d9dde3; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  svg { display: block; }
+
+  /* Mockup chrome */
+  .doc { max-width: 1440px; margin: 0 auto; padding: 40px 24px 80px; }
+  .doc-head { background: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+  .doc-head h1 { margin: 0 0 10px; font-size: 26px; }
+  .doc-head p, .doc-head li { margin: 4px 0; color: #444; font-size: 15px; line-height: 1.55; }
+  .doc-head .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 10px; }
+  .doc-head h2 { font-size: 15px; margin: 8px 0 4px; font-family: var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #333; margin: 56px 0 6px; }
+  .note { font-size: 14px; color: #555; margin: 0 0 14px; max-width: 900px; line-height: 1.5; }
+  .frame { background: var(--bg); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  .frame-bar { height: 30px; background: #eceef1; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9ccd1; }
+  .frame-bar span { margin-left: 12px; font-size: 12px; color: #777; font-family: var(--mono); }
+  .todo { background: #fff3c4; color: #6b5300; padding: 0 4px; border-radius: 3px; }
+
+  /* Theme bits */
+  .caption { font-family: var(--mono); font-weight: 500; font-size: 13px; line-height: 1.4; text-transform: uppercase; letter-spacing: .08em; }
+  .grey { color: var(--grey); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 15px; text-transform: uppercase; border-radius: var(--pill); padding: 10px 20px; border: 1px solid transparent; white-space: nowrap; }
+  .btn-teal { background: var(--teal); color: var(--navy); }
+  .btn-white { background: #fff; color: var(--navy); }
+  .btn-outline { border-color: var(--navy); }
+  .chip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: 16px; background: var(--chip); color: var(--navy); font-size: 14px; }
+  .kicker { font: 600 13px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--teal-ink); }
+
+  .nav { height: 72px; display: flex; align-items: center; padding: 0 var(--px); background: var(--paper); border-bottom: 1px solid var(--divider); position: relative; }
+  .nav img { height: 34px; }
+  .nav-links { display: flex; gap: 32px; margin-left: 48px; font-family: var(--mono); font-weight: 500; font-size: 15px; text-transform: uppercase; }
+  .nav-right { margin-left: auto; }
+  /* Reading progress: thin teal line under the navbar, fills as you scroll */
+  .progress { position: absolute; left: 0; bottom: -1px; height: 3px; width: 34%; background: var(--teal); }
+
+  .section { padding: 40px var(--px); }
+  .wrap { max-width: 1296px; margin: 0 auto; }
+
+  /* Share icons */
+  .share { display: flex; gap: 8px; align-items: center; }
+  .s { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--divider); background: #fff; display: grid; place-items: center; color: var(--navy); }
+  .s svg { width: 16px; height: 16px; fill: currentColor; }
+
+  /* ---- Article header: text left, photo right on wide screens ---- */
+  .art-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+  .crumbs { display: flex; gap: 8px; align-items: center; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--grey); }
+  .crumbs b { color: var(--teal-ink); font-weight: 600; }
+  .headline { font-weight: 600; font-size: 48px; line-height: 1.12; margin: 18px 0 0; text-wrap: balance; }
+  .standfirst { font-size: 21px; line-height: 1.5; color: var(--ink2); margin: 20px 0 0; }
+  .byrow { display: flex; align-items: center; gap: 14px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--divider); }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--navy); display: grid; place-items: center; flex-shrink: 0; }
+  .avatar img { width: 26px; }
+  .who { font-size: 15px; line-height: 1.4; }
+  .who b { font-weight: 600; }
+  .byrow .share { margin-left: auto; }
+  .lead-fig { margin: 0; }
+  .lead-fig img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 50%; border-radius: var(--card); }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--grey); line-height: 1.5; }
+  figcaption b { color: var(--navy); font-weight: 600; }
+
+  /* ---- Body + sticky side rail ---- */
+  .cols { display: grid; grid-template-columns: minmax(0, 720px) 320px; justify-content: space-between; gap: 64px; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--divider); }
+  .body p { font-size: 19px; line-height: 1.7; margin: 0 0 20px; }
+  .body h2 { font-size: 28px; font-weight: 600; margin: 44px 0 14px; scroll-margin-top: 96px; }
+  .steps { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .steps li { background: #fff; border: 1px solid var(--divider); border-radius: var(--tile); padding: 18px 20px; }
+  .steps .n { font: 600 13px var(--mono); color: var(--teal-ink); }
+  .steps b { display: block; font-size: 20px; margin: 6px 0 4px; }
+  .steps span { color: var(--ink2); font-size: 16px; line-height: 1.45; }
+  .steps li.wide { grid-column: 1 / -1; }
+  .pull { margin: 40px 0; padding: 32px 36px; background: var(--soft); border-radius: var(--card); position: relative; }
+  .pull::before { content: "“"; position: absolute; top: 6px; left: 30px; font: 600 72px/1 var(--sans); color: var(--teal); }
+  .pull p { font-size: 30px !important; line-height: 1.3 !important; font-weight: 600; margin: 26px 0 0 !important; }
+  .pull span { display: block; margin-top: 12px; }
+  .inline-fig { margin: 40px 0; }
+  .inline-fig img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--card); }
+  .endrow { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; border-top: 1px solid var(--divider); padding-top: 20px; margin-top: 44px; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .rail { position: sticky; top: 96px; align-self: start; display: flex; flex-direction: column; gap: 20px; }
+  .card { background: #fff; border: 1px solid var(--divider); border-radius: var(--card); padding: 22px 24px; }
+  .card .caption { display: block; margin-bottom: 14px; }
+  .event dl { margin: 0; display: grid; grid-template-columns: 24px 1fr; gap: 14px 12px; align-items: start; }
+  .event dt svg { width: 18px; height: 18px; stroke: var(--teal-ink); fill: none; stroke-width: 1.8; margin-top: 2px; }
+  .event dd { margin: 0; font-size: 15px; line-height: 1.45; }
+  .event dd small { display: block; color: var(--grey); font-size: 13px; }
+  .toc { list-style: none; margin: 0; padding: 0; }
+  .toc li a { display: block; padding: 9px 0 9px 14px; border-left: 2px solid var(--divider); font-size: 15px; color: var(--ink2); }
+  .toc li a.on { border-left-color: var(--teal); color: var(--navy); font-weight: 600; }
+  .mini { background: var(--soft); border: 0; }
+  .mini h3 { margin: 0 0 6px; font-size: 19px; }
+  .mini p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--ink2); }
+  .input { width: 100%; height: 44px; border-radius: var(--pill); border: 1px solid var(--divider); background: #fff; padding: 0 18px; font: 400 15px var(--sans); margin-bottom: 10px; }
+
+  .sec-h { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px solid var(--navy); padding-top: 14px; margin-bottom: 28px; }
+  .sec-h h2 { margin: 0; font-size: 28px; font-weight: 600; }
+  .related { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .related img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: var(--card); }
+  .related .caption { display: block; margin: 16px 0 8px; font-size: 12px; }
+  .related h3 { margin: 0; font-size: 20px; line-height: 1.3; text-wrap: pretty; }
+
+  /* ---- Index ---- */
+  .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; padding-bottom: 20px; border-bottom: 2px solid var(--navy); }
+  .masthead h1 { margin: 8px 0 0; font-size: 56px; font-weight: 600; line-height: 1; }
+  .masthead p { margin: 0; max-width: 420px; color: var(--ink2); font-size: 16px; line-height: 1.5; }
+  .tabs { display: flex; gap: 28px; margin-top: 18px; font: 500 14px var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+  .tabs a { padding-bottom: 10px; color: var(--grey); }
+  .tabs .on { color: var(--navy); box-shadow: inset 0 -2px 0 var(--teal); }
+  .tabs small { font-size: 12px; margin-left: 4px; }
+  .front { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; margin-top: 36px; }
+  .lead-story { display: grid; grid-template-columns: 1.1fr 1fr; gap: 36px; align-items: center; }
+  .lead-story img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--card); }
+  .lead-story h2 { margin: 12px 0 0; font-size: 36px; line-height: 1.15; font-weight: 600; text-wrap: balance; }
+  .lead-story p { font-size: 18px; line-height: 1.5; color: var(--ink2); margin: 14px 0 0; }
+  .lead-story .by { margin-top: 18px; font-size: 14px; color: var(--grey); }
+  .latest { list-style: none; margin: 0; padding: 0; counter-reset: l; }
+  .latest li { counter-increment: l; display: grid; grid-template-columns: 30px 1fr; gap: 8px; padding: 16px 0; border-bottom: 1px solid var(--divider); }
+  .latest li::before { content: counter(l); font: 600 22px var(--sans); color: var(--teal); line-height: 1.1; }
+  .latest .caption { font-size: 11px; display: block; margin-bottom: 6px; }
+  .latest .t { font-size: 16px; font-weight: 600; line-height: 1.35; }
+  .soon { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .soon div { border: 1px dashed #c8cdd6; border-radius: var(--card); padding: 22px 24px; }
+  .soon b { display: block; font-size: 19px; margin: 8px 0 6px; }
+  .soon span { color: var(--ink2); font-size: 15px; line-height: 1.5; }
+
+  .call { background: var(--hard); border-radius: 16px; padding: 56px 48px; color: #fff; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .call h2 { margin: 0; font-size: 40px; font-weight: 600; line-height: 1.15; }
+  .call p { color: rgba(255,255,255,.85); margin: 16px 0 24px; font-size: 18px; }
+  .call-rows { display: flex; flex-direction: column; gap: 12px; }
+  .call-rows div { background: rgba(255,255,255,.12); border-radius: var(--tile); padding: 14px 18px; font-size: 17px; }
+
+  /* ---- Phone frame ---- */
+  .phones { display: flex; gap: 32px; align-items: flex-start; flex-wrap: wrap; }
+  .phone { width: 390px; background: var(--bg); border-radius: 28px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.15); border: 8px solid #1d2430; }
+  .phone .nav { height: 64px; padding: 0 16px; }
+  .phone .nav img { height: 28px; }
+  .phone .burger { margin-left: auto; font-size: 22px; }
+  .phone .pad { padding: 24px 16px; }
+  .phone .headline { font-size: 30px; }
+  .phone .standfirst { font-size: 18px; }
+  .phone .lead-fig img { aspect-ratio: 4 / 3; border-radius: 14px; }
+  .phone .byrow { flex-wrap: wrap; }
+  .phone .body p { font-size: 17px; }
+  .phone .steps { grid-template-columns: 1fr; }
+  .phone .pull p { font-size: 22px !important; }
+  .phone .event { margin: 8px 0 28px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-in" viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.66 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5Z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.5-3.5a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0Zm-2.8 6.4a4.5 4.5 0 0 1-3.2-7.7l2.5-2.5a1 1 0 1 1 1.4 1.4L6 13.5a2.5 2.5 0 0 0 3.5 3.5l2.5-2.5a1 1 0 1 1 1.4 1.4l-2.5 2.5a4.5 4.5 0 0 1-3.1 1.4Zm8.1-7.4a1 1 0 0 1-.7-1.7l2.5-2.5A2.5 2.5 0 0 0 14.2 4.7l-2.5 2.5a1 1 0 1 1-1.4-1.4l2.5-2.5a4.5 4.5 0 0 1 6.3 6.3l-2.5 2.5a1 1 0 0 1-.7.3Z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+</svg>
+
+<div class="doc">
+
+  <div class="doc-head">
+    <h1>Mockup v2: blog as a news page (refined)</h1>
+    <p>Same idea as v1 (layout from Democracy Now and The News, our own colours and fonts), tightened up.</p>
+    <div class="cols2">
+      <div>
+        <h2>What changed from v1</h2>
+        <ul>
+          <li><b>Header is text left, photo right.</b> The story starts above the fold instead of after a full-width photo.</li>
+          <li><b>Side rail has a job:</b> an event card (date, time, venue, hosts, speaker) and "On this page" links, which stay on screen as you scroll. v1's "Latest" list repeated the cards at the bottom, so it's gone.</li>
+          <li><b>The five steps are tiles</b> instead of a list. The quote is a larger card.</li>
+          <li><b>Real share icons</b> (LinkedIn, X, WhatsApp, copy link). No drop cap.</li>
+          <li><b>Thin teal reading bar</b> under the navbar.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>/blog page</h2>
+        <ul>
+          <li>Lead story beside a numbered "Latest" list, with one entry per post or issue.</li>
+          <li><b>"Coming next" row</b> with the planned topics, so the page doesn't look empty with one post. It disappears as real posts arrive.</li>
+          <li>Tabs show post counts and only appear for sections that have posts.</li>
+        </ul>
+        <h2>Phone</h2>
+        <ul><li>One column: the event card moves under the first paragraph; "On this page" is dropped.</li></ul>
+        <p><span class="todo">Yellow</span> = needs your input.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 1. Post page ===================== -->
+  <div class="label">1 · Post page (desktop): /blog/acm-uet-future-of-development</div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/blog/acm-uet-future-of-development</span></div>
+    <nav class="nav">
+      <img src="../../public/media/logo.svg" alt="14Labs">
+      <div class="nav-links"><a>Research ▾</a><a>Services</a><a>Case studies</a><a>News ▾</a><a>About us</a></div>
+      <div class="nav-right"><a class="btn btn-teal">Let's connect</a></div>
+      <div class="progress"></div>
+    </nav>
+
+    <div class="section" style="padding-top:48px">
+      <div class="wrap">
+        <div class="art-head">
+          <div>
+            <div class="crumbs"><span>News</span><span>/</span><span>Blog</span><span>/</span><b>Team news</b></div>
+            <h1 class="headline">Talking about the future of development at UET Lahore</h1>
+            <p class="standfirst">Our co-founder Abdullah Sajjad spoke to students at UET Lahore about where software development is heading and how to prepare for it.</p>
+            <div class="byrow">
+              <div class="avatar"><img src="../../public/media/logo-white.svg" alt=""></div>
+              <div class="who"><b>By the 14Labs team</b><br><span class="grey">7 December 2026 · 2 min read</span></div>
+              <div class="share">
+                <a class="s" title="Share on LinkedIn"><svg><use href="#i-in"/></svg></a>
+                <a class="s" title="Share on X"><svg><use href="#i-x"/></svg></a>
+                <a class="s" title="Share on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+                <a class="s" title="Copy link"><svg><use href="#i-link"/></svg></a>
+              </div>
+            </div>
+          </div>
+          <figure class="lead-fig">
+            <img src="../../public/media/blog/acm-uet-speaker-close.webp" alt="Abdullah Sajjad presenting at UET Lahore">
+            <figcaption><b>Abdullah Sajjad</b> in the CE Seminar Hall, UET Lahore. Photo: <span class="todo">ACM UET Lahore?</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="cols">
+          <article class="body">
+            <h2 id="session" style="margin-top:0">The session</h2>
+            <p>On 7 December 2026, ACM UET Lahore invited Abdullah Sajjad, co-founder of 14Labs, to give a talk called "Future of Development &amp; Roadmap for Current Students". ACM UET organised the hour-long session with the IEEE Communications Society and the IEEE Computer Society.</p>
+            <p>The talk was for students thinking about their next steps: how the industry is changing, which career paths are open, and which skills help developers keep up.</p>
+
+            <h2 id="pm">Think like a project manager</h2>
+            <p>One idea ran through the talk. As AI tools write more of the code, a developer's value moves towards deciding what to build and checking that it works.</p>
+            <ol class="steps">
+              <li><span class="n">01</span><b>Define</b><span>Find the real problem before writing any code.</span></li>
+              <li><span class="n">02</span><b>Plan</b><span>Break it into tasks.</span></li>
+              <li><span class="n">03</span><b>Delegate</b><span>Hand tasks to AI tools and teammates.</span></li>
+              <li><span class="n">04</span><b>Review</b><span>Test everything.</span></li>
+              <li class="wide"><span class="n">05</span><b class="todo">D…</b><span class="todo">5th step from the slide, to confirm with Abdullah.</span></li>
+            </ol>
+
+            <blockquote class="pull">
+              <p>Own the outcome, not just the code.</p>
+              <span class="caption grey">Abdullah Sajjad, co-founder of 14Labs</span>
+            </blockquote>
+
+            <figure class="inline-fig" id="room">
+              <img src="../../public/media/blog/acm-uet-audience.webp" alt="Students in the CE Seminar Hall">
+              <figcaption>Students in the CE Seminar Hall at UET Lahore. Photo: <span class="todo">ACM UET Lahore?</span></figcaption>
+            </figure>
+
+            <h2 id="thanks">Thank you</h2>
+            <p>Thanks to ACM UET Lahore, IEEE ComSoc and IEEE Computer Society for organising the session, and to every student who came and asked questions.</p>
+            <p>We enjoy talking with students about AI, research and software careers. If your society or department would like a speaker from 14Labs, <a style="text-decoration:underline; text-decoration-color: var(--teal); text-underline-offset:3px">get in touch</a>.</p>
+
+            <div class="endrow">
+              <div class="topics"><span class="caption grey" style="margin-right:4px">Topics</span><span class="chip">Team news</span><span class="chip">Events</span><span class="chip">Careers</span></div>
+              <div class="share">
+                <a class="s"><svg><use href="#i-in"/></svg></a><a class="s"><svg><use href="#i-x"/></svg></a><a class="s"><svg><use href="#i-wa"/></svg></a><a class="s"><svg><use href="#i-link"/></svg></a>
+              </div>
+            </div>
+          </article>
+
+          <aside class="rail">
+            <div class="card event">
+              <span class="caption grey">The event</span>
+              <dl>
+                <dt><svg><use href="#i-mic"/></svg></dt><dd>Abdullah Sajjad<small>Co-founder, 14Labs</small></dd>
+                <dt><svg><use href="#i-cal"/></svg></dt><dd>7 December 2026<small>12:00 – 1:00 PM</small></dd>
+                <dt><svg><use href="#i-pin"/></svg></dt><dd>CE Seminar Hall<small>UET Lahore</small></dd>
+                <dt><svg><use href="#i-users"/></svg></dt><dd>ACM UET Lahore<small>with IEEE ComSoc &amp; IEEE Computer Society</small></dd>
+              </dl>
+            </div>
+            <div class="card">
+              <span class="caption grey">On this page</span>
+              <ul class="toc">
+                <li><a>The session</a></li>
+                <li><a class="on">Think like a project manager</a></li>
+                <li><a>Thank you</a></li>
+              </ul>
+            </div>
+            <div class="card mini">
+              <h3>Get 14Minutes weekly</h3>
+              <p>Our short research summary, by email.</p>
+              <input class="input" placeholder="Your email">
+              <a class="btn btn-teal" style="width:100%">Subscribe</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:24px">
+      <div class="wrap">
+        <div class="sec-h"><h2>More from News</h2><a class="caption">All posts →</a></div>
+        <div class="related">
+          <a><img src="../../public/media/newsletter/issue-02/cover-kota-harvest.jpg" alt=""><span class="caption grey">14Minutes · Issue 02 · 17 Dec 2026</span><h3>What AI gets right, and wrong, about India's wheat: can it see a bad year coming?</h3></a>
+          <a><img src="../../public/media/newsletter/issue-01/cover-wheat-harvest.jpg" alt=""><span class="caption grey">14Minutes · Issue 01 · 10 Dec 2026</span><h3>China is the world's biggest wheat grower. Is its farming ready for a hotter, drier world?</h3></a>
+          <a><img src="../../public/media/cases/admission-card.webp" alt=""><span class="caption grey">Case study</span><h3>AI Admission Counselor</h3></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:8px">
+      <div class="wrap call">
+        <div><h2>Collaborate with us on research or production AI</h2><p>Whether you're a company with a problem to solve or a university looking for a research partner, we'd like to hear from you.</p><a class="btn btn-white">Start a conversation →</a></div>
+        <div class="call-rows"><div>✉ contact@14labs.co</div><div>☏ Phone</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 2. Index ===================== -->
+  <div class="label">2 · Blog page (desktop): /blog</div>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/blog</span></div>
+    <nav class="nav">
+      <img src="../../public/media/logo.svg" alt="14Labs">
+      <div class="nav-links"><a>Research ▾</a><a>Services</a><a>Case studies</a><a>News ▾</a><a>About us</a></div>
+      <div class="nav-right"><a class="btn btn-teal">Let's connect</a></div>
+    </nav>
+    <div class="section" style="padding-top:48px">
+      <div class="wrap">
+        <div class="masthead">
+          <div><span class="caption grey">News</span><h1>Blog</h1></div>
+          <p>Plain-language explainers of our research, how we build things, and news from the team.</p>
+        </div>
+        <div class="tabs"><a class="on">All <small>1</small></a><a>Team news <small>1</small></a></div>
+
+        <div class="front">
+          <a class="lead-story">
+            <img src="../../public/media/blog/acm-uet-speaker-close.webp" alt="">
+            <div>
+              <span class="kicker">Team news</span>
+              <h2>Talking about the future of development at UET Lahore</h2>
+              <p>Our co-founder Abdullah Sajjad spoke to students at UET Lahore about where software development is heading and how to prepare for it.</p>
+              <div class="by">7 December 2026 · 2 min read</div>
+              <span class="btn btn-outline" style="margin-top:22px">Read post →</span>
+            </div>
+          </a>
+          <aside>
+            <div class="sec-h" style="margin-bottom:0; border-top-width:2px"><span class="caption">Latest from 14Labs</span></div>
+            <ul class="latest">
+              <li><div><span class="caption grey">14Minutes · 17 Dec 2026</span><a class="t">What AI gets right, and wrong, about India's wheat</a></div></li>
+              <li><div><span class="caption grey">14Minutes · 10 Dec 2026</span><a class="t">China is the world's biggest wheat grower. Is its farming ready?</a></div></li>
+              <li><div><span class="caption grey">Case study</span><a class="t">AI Admission Counselor</a></div></li>
+            </ul>
+          </aside>
+        </div>
+
+        <div class="soon">
+          <div><span class="caption grey">Coming next</span><b>Our papers, explained</b><span>Plain-language versions of our research.</span></div>
+          <div><span class="caption grey">Coming next</span><b>How we build</b><span>Notes from our AI engineering work.</span></div>
+          <div><span class="caption grey">Coming next</span><b>Team news and events</b><span>Talks, visits and new people.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="section" style="padding-top:8px">
+      <div class="wrap call">
+        <div><h2>Collaborate with us on research or production AI</h2><p>Whether you're a company with a problem to solve or a university looking for a research partner, we'd like to hear from you.</p><a class="btn btn-white">Start a conversation →</a></div>
+        <div class="call-rows"><div>✉ contact@14labs.co</div><div>☏ Phone</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== 3. Phone ===================== -->
+  <div class="label">3 · Phone (390px)</div>
+  <p class="note">Post page, top part. Headline first, then the photo, then the story. The event card sits after the first paragraph.</p>
+  <div class="phones">
+    <div class="phone">
+      <nav class="nav"><img src="../../public/media/logo.svg" alt="14Labs"><span class="burger">☰</span><div class="progress" style="width:18%"></div></nav>
+      <div class="pad">
+        <div class="crumbs"><span>Blog</span><span>/</span><b>Team news</b></div>
+        <h1 class="headline">Talking about the future of development at UET Lahore</h1>
+        <p class="standfirst">Our co-founder Abdullah Sajjad spoke to students at UET Lahore about where software development is heading and how to prepare for it.</p>
+        <div class="byrow">
+          <div class="avatar"><img src="../../public/media/logo-white.svg" alt=""></div>
+          <div class="who"><b>By the 14Labs team</b><br><span class="grey">7 Dec 2026 · 2 min read</span></div>
+          <div class="share"><a class="s"><svg><use href="#i-link"/></svg></a></div>
+        </div>
+        <figure class="lead-fig" style="margin-top:24px">
+          <img src="../../public/media/blog/acm-uet-speaker-close.webp" alt="">
+          <figcaption><b>Abdullah Sajjad</b> in the CE Seminar Hall, UET Lahore.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="pad body">
+        <h2 style="margin-top:0">The session</h2>
+        <p>On 7 December 2026, ACM UET Lahore invited Abdullah Sajjad, co-founder of 14Labs, to give a talk called "Future of Development &amp; Roadmap for Current Students"…</p>
+        <div class="card event">
+          <span class="caption grey">The event</span>
+          <dl>
+            <dt><svg><use href="#i-cal"/></svg></dt><dd>7 December 2026<small>12:00 – 1:00 PM</small></dd>
+            <dt><svg><use href="#i-pin"/></svg></dt><dd>CE Seminar Hall<small>UET Lahore</small></dd>
+            <dt><svg><use href="#i-users"/></svg></dt><dd>ACM UET Lahore<small>with IEEE ComSoc &amp; IEEE Computer Society</small></dd>
+          </dl>
+        </div>
+        <h2>Think like a project manager</h2>
+        <ol class="steps">
+          <li><span class="n">01</span><b>Define</b><span>Find the real problem before writing any code.</span></li>
+          <li><span class="n">02</span><b>Plan</b><span>Break it into tasks.</span></li>
+        </ol>
+        <blockquote class="pull"><p>Own the outcome, not just the code.</p><span class="caption grey">Abdullah Sajjad</span></blockquote>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

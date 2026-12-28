@@ -1,0 +1,31 @@
+{
+  "name": "14lab-website",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start --webpack",
+    "lint": "eslint",
+    "test": "node --test \"src/**/*.test.mjs\"",
+    "newsletter": "node scripts/newsletter.mjs"
+  },
+  "dependencies": {
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^7.3.8",
+    "@mui/material": "^7.3.8",
+    "@mui/material-nextjs": "^7.3.8",
+    "@mui/utils": "^7.3.8",
+    "next": "16.5.3",
+    "nodemailer": "^11.1.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "react-xarrows": "^2.0.2"
+  },
+  "devDependencies": {
+    "eslint": "^9",
+    "eslint-config-next": "16.5.3"
+  }
+}

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup – First blog post (ACM UET talk)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A3B60; --teal: #00D3B1; --bg: #FAFAFA; --paper: #FFFFFF;
+    --grey: #808080; --divider: #e4e5eb; --chip: #e2f2f1;
+    --hard: linear-gradient(90deg, #00baaf, #0186b2, #0261b3, #002cb6);
+    --soft: linear-gradient(90deg, #e3f5f2, #e3edf0, #e6e4ed, #e4e5ec);
+    --sans: 'Instrument Sans', sans-serif; --mono: 'IBM Plex Mono', monospace;
+    --px: 32px; --card: 20px; --tile: 12px; --pill: 60px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: var(--sans); color: var(--navy); background: #d9dde3; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+
+  /* Mockup chrome (not part of the design) */
+  .doc { max-width: 1440px; margin: 0 auto; padding: 40px 24px 80px; }
+  .doc-head { background: #fff; border-radius: 12px; padding: 28px 32px; margin-bottom: 40px; }
+  .doc-head h1 { margin: 0 0 8px; font-size: 26px; }
+  .doc-head p { margin: 4px 0; color: #444; font-size: 15px; line-height: 1.5; }
+  .label { font-family: var(--mono); font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #333; margin: 56px 0 6px; }
+  .note { font-size: 14px; color: #555; margin: 0 0 14px; max-width: 900px; line-height: 1.5; }
+  .frame { background: var(--bg); border-radius: 10px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.12); }
+  .frame-bar { height: 30px; background: #eceef1; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .frame-bar i { width: 10px; height: 10px; border-radius: 50%; background: #c9ccd1; }
+  .frame-bar span { margin-left: 12px; font-size: 12px; color: #777; font-family: var(--mono); }
+  .todo { background: #fff3c4; color: #6b5300; padding: 0 4px; border-radius: 3px; }
+
+  /* Theme typography */
+  .h1 { font-weight: 600; font-size: 46px; line-height: 1.2; margin: 0; text-wrap: pretty; }
+  .h2 { font-weight: 600; font-size: 48px; line-height: 1.2; margin: 0; }
+  .h3 { font-weight: 700; font-size: 24px; line-height: 1.3; margin: 0; }
+  .body1 { font-size: 18px; line-height: 1.5; margin: 0; }
+  .caption { font-family: var(--mono); font-weight: 500; font-size: 14px; line-height: 1.4; text-transform: uppercase; letter-spacing: .08em; }
+  .grey { color: var(--grey); }
+  .teal { color: var(--teal); }
+  .btn { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-weight: 600; font-size: 15px; text-transform: uppercase; border-radius: var(--pill); padding: 10px 20px; border: 1px solid transparent; white-space: nowrap; }
+  .btn-teal { background: var(--teal); color: var(--navy); }
+  .btn-outline { border-color: var(--navy); color: var(--navy); }
+  .btn-white { background: #fff; color: var(--navy); }
+  .chip { display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: 16px; background: var(--chip); color: var(--navy); font-size: 14px; }
+
+  /* Navbar */
+  .nav { height: 72px; display: flex; align-items: center; padding: 0 var(--px); background: var(--paper); border-bottom: 1px solid var(--divider); }
+  .nav.transparent { position: absolute; top: 0; left: 0; right: 0; background: transparent; border-bottom: 0; color: #fff; z-index: 2; }
+  .nav img { height: 34px; }
+  .nav-links { display: flex; gap: 32px; margin-left: 48px; font-family: var(--mono); font-weight: 500; font-size: 15px; text-transform: uppercase; }
+  .nav-right { margin-left: auto; }
+
+  /* Hero (GradientHero with photo) */
+  .hero { position: relative; min-height: 632px; display: flex; align-items: flex-end; overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(4,20,36,.95) 0%, rgba(4,20,36,.7) 40%, rgba(4,20,36,.2) 75%, rgba(4,20,36,.55) 100%); }
+  .hero-text { position: relative; z-index: 1; width: 100%; max-width: 800px; margin: 0 auto; padding: 48px 0; color: #fff; }
+  .hero-text .caption { color: var(--teal); display: block; margin-bottom: 16px; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+  .hero-text .h1 { text-shadow: 0 2px 24px rgba(0,0,0,.5); }
+
+  .section { padding: 48px var(--px); }
+  .wrap { max-width: 1296px; margin: 0 auto; }
+  .article { max-width: 800px; margin: 0 auto; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+  .back { font-family: var(--mono); font-size: 14px; text-transform: uppercase; letter-spacing: .06em; }
+  .lead { font-size: 24px; line-height: 1.45; margin: 32px 0 0; }
+  .st { font-weight: 600; font-size: 26px; line-height: 1.3; margin: 48px 0 16px; }
+  .article p + p { margin-top: 16px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 32px; }
+  .facts div { background: var(--paper); border: 1px solid var(--divider); border-radius: var(--tile); padding: 16px 18px; }
+  .facts .caption { font-size: 12px; color: var(--grey); display: block; margin-bottom: 6px; }
+  .steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; gap: 12px; padding: 16px 0; border-top: 1px solid var(--divider); font-size: 18px; line-height: 1.5; }
+  .steps li::before { content: "0" counter(s); font-family: var(--mono); font-weight: 600; color: var(--teal); }
+  .steps b { display: block; }
+  .quote { margin: 32px 0 0; padding: 24px 28px; background: var(--soft); border-radius: var(--card); font-size: 24px; font-weight: 600; line-height: 1.35; }
+  .quote span { display: block; margin-top: 10px; font: 500 13px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--grey); }
+  figure { margin: 48px 0 0; }
+  figure img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--card); }
+  figcaption { margin-top: 12px; font-size: 14px; color: var(--grey); line-height: 1.5; }
+  .pager { border-top: 1px solid var(--divider); padding-top: 24px; margin-top: 48px; }
+
+  /* Blog list card */
+  .featured { display: grid; grid-template-columns: 1.25fr 1fr; gap: 48px; align-items: center; }
+  .featured img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--card); }
+  .featured .h2 { font-size: 36px; margin: 14px 0 16px; text-wrap: balance; }
+
+  /* Call section */
+  .call { background: var(--hard); border-radius: 16px; padding: 64px 48px; color: #fff; display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: center; }
+  .call .sub { color: rgba(255,255,255,.85); margin: 16px 0 24px; }
+  .call-rows { display: flex; flex-direction: column; gap: 12px; }
+  .call-rows div { background: rgba(255,255,255,.12); border-radius: var(--tile); padding: 14px 18px; font-size: 17px; }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="doc-head">
+    <h1>Mockup: first blog post, the ACM UET Lahore talk</h1>
+    <p>Layout reuses the newsletter issue page (photo header, 800px text column, sentence-case headings), so the build is mostly new data.</p>
+    <p>The "Think like a project manager" steps come from Abdullah's own slide in the speaker photo. <span class="todo">Step 05</span> is hidden behind him, so please confirm what it says.</p>
+  </div>
+
+  <!-- 1. Post page -->
+  <div class="label">1 · Post page: /blog/acm-uet-future-of-development</div>
+  <p class="note">Header uses the speaker photo. The audience photo goes in the body. Navbar is transparent over the dark header, like paper pages.</p>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/blog/acm-uet-future-of-development</span></div>
+
+    <div class="hero">
+      <nav class="nav transparent">
+        <img src="../../public/media/logo-white.svg" alt="14Labs">
+        <div class="nav-links"><a>Research ▾</a><a>Services</a><a>Case studies</a><a>News ▾</a><a>About us</a></div>
+        <div class="nav-right"><a class="btn btn-teal">Let's connect</a></div>
+      </nav>
+      <img src="../../public/media/blog/acm-uet-speaker-close.webp" alt="Abdullah Sajjad presenting a slide titled Think like a project manager">
+      <div class="hero-text">
+        <span class="caption">Blog · Team news</span>
+        <h1 class="h1">Talking about the future of development at UET Lahore</h1>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="article">
+        <a class="back">← All posts</a>
+        <div class="meta" style="margin-top:24px">
+          <span class="body1 grey">By the 14Labs team · 7 December 2026</span>
+          <a class="btn btn-outline" style="margin-left:auto">Share ↗</a>
+        </div>
+
+        <p class="lead">Our co-founder Abdullah Sajjad spoke to students at UET Lahore about where software development is heading and how to prepare for it.</p>
+
+        <div class="facts">
+          <div><span class="caption">Hosted by</span>ACM UET Lahore</div>
+          <div><span class="caption">With</span>IEEE ComSoc &amp; IEEE Computer Society</div>
+          <div><span class="caption">Where</span>CE Seminar Hall, UET Lahore</div>
+        </div>
+
+        <h2 class="st">The session</h2>
+        <p class="body1">On 7 December 2026, ACM UET Lahore invited Abdullah Sajjad, co-founder of 14Labs, to give a talk called "Future of Development &amp; Roadmap for Current Students". ACM UET organised the hour-long session with the IEEE Communications Society and the IEEE Computer Society.</p>
+        <p class="body1">The talk was for students thinking about their next steps: how the industry is changing, which career paths are open, and which skills help developers keep up.</p>
+
+        <h2 class="st">Think like a project manager</h2>
+        <p class="body1" style="margin-bottom:16px">One idea ran through the talk. As AI tools write more of the code, a developer's value moves towards deciding what to build and checking that it works.</p>
+        <ol class="steps">
+          <li><div><b>Define</b>Find the real problem before writing any code.</div></li>
+          <li><div><b>Plan</b>Break it into tasks.</div></li>
+          <li><div><b>Delegate</b>Hand tasks to AI tools and teammates.</div></li>
+          <li><div><b>Review</b>Test everything.</div></li>
+          <li><div><b><span class="todo">Deliver?</span></b><span class="todo">To confirm with Abdullah.</span></div></li>
+        </ol>
+        <div class="quote">Own the outcome, not just the code.<span>From the talk</span></div>
+
+        <figure>
+          <img src="../../public/media/blog/acm-uet-audience.webp" alt="Students seated in the CE Seminar Hall at UET Lahore">
+          <figcaption>Students in the CE Seminar Hall at UET Lahore.</figcaption>
+        </figure>
+
+        <h2 class="st">Thank you</h2>
+        <p class="body1">Thanks to ACM UET Lahore, IEEE ComSoc and IEEE Computer Society for organising the session, and to every student who came and asked questions.</p>
+        <p class="body1">We enjoy talking with students about AI, research and software careers. If your society or department would like a speaker from 14Labs, <a style="text-decoration:underline">get in touch</a>.</p>
+
+        <div class="pager"><a class="back">← All posts</a></div>
+      </div>
+    </div>
+
+    <div class="section" style="padding-top:0">
+      <div class="wrap call">
+        <div>
+          <div class="h2" style="font-size:40px">Let's build something together</div>
+          <p class="body1 sub">Tell us about your research or project.</p>
+          <a class="btn btn-white">Start a conversation →</a>
+        </div>
+        <div class="call-rows"><div>✉ contact@14labs.co</div><div>☏ Phone</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Blog list -->
+  <div class="label">2 · Blog page: /blog (once the first post exists)</div>
+  <p class="note">"Coming soon" is replaced by the post list. With one post it shows as a single featured card; later posts go in a 3-column grid below, like /newsletter.</p>
+  <div class="frame">
+    <div class="frame-bar"><i></i><i></i><i></i><span>14labs.co/blog</span></div>
+    <nav class="nav">
+      <img src="../../public/media/logo.svg" alt="14Labs">
+      <div class="nav-links"><a>Research ▾</a><a>Services</a><a>Case studies</a><a>News ▾</a><a>About us</a></div>
+      <div class="nav-right"><a class="btn btn-teal">Let's connect</a></div>
+    </nav>
+    <div class="section">
+      <div class="wrap">
+        <span class="caption grey">News · Blog</span>
+        <div class="h2" style="margin:12px 0 48px">Our <span class="teal">blog</span></div>
+        <a class="featured">
+          <img src="../../public/media/blog/acm-uet-speaker-close.webp" alt="">
+          <div>
+            <span class="caption grey">Team news · 7 December 2026</span>
+            <div class="h2">Talking about the future of development at UET Lahore</div>
+            <p class="body1 grey">Our co-founder Abdullah Sajjad spoke to students at UET Lahore about where software development is heading and how to prepare for it.</p>
+            <div style="margin-top:24px"><span class="btn btn-teal">Read post →</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
